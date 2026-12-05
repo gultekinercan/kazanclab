@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="KazançLab ile yapay zekâ araçlarını keşfet, işlerini kolaylaştır ve dijital dünyada daha verimli çalış.">
+<title>KazançLab | Yapay Zekâ Araçları</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}
+header{background:#101827;color:white;padding:20px 7%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:800;color:#a78bfa}
+nav a{color:white;text-decoration:none;margin-left:20px}
+.hero{background:linear-gradient(120deg,#101827,#38266c);color:white;padding:85px 7%;text-align:center}
+.hero h1{font-size:clamp(34px,6vw,55px);margin:0 0 18px}
+.hero p{color:#d5d5e8;font-size:18px}
+.search{max-width:540px;margin:28px auto;display:flex}
+.search input{flex:1;min-width:0;padding:16px;border:0;border-radius:10px 0 0 10px;font-size:16px}
+.search button,.primary{background:#8b5cf6;color:white;border:0;padding:16px 22px;border-radius:0 10px 10px 0;cursor:pointer}
+main{max-width:1100px;margin:auto;padding:45px 20px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 30px}
+.filters button{padding:10px 17px;border:1px solid #ddd;border-radius:25px;background:white;cursor:pointer}
+.filters button.active{background:#8b5cf6;color:white;border-color:#8b5cf6}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:white;padding:23px;border-radius:16px;box-shadow:0 4px 20px #1720330b}
+.card .emoji{font-size:35px}
+.card h3{margin-bottom:8px}
+.card p{color:#667085;line-height:1.5;min-height:48px}
+.card a{display:inline-block;background:#eee8ff;color:#6336bd;padding:11px 15px;border-radius:8px;text-decoration:none;font-weight:bold}
+.tag{font-size:12px;color:#7451b9}
+section{margin-bottom:55px}
+.banner{background:#eae5ff;padding:30px;border-radius:16px}
+footer{background:#101827;color:white;text-align:center;padding:35px 15px}
+footer a{color:#c4b5fd}
+.small{font-size:12px;color:#999}
+@media(max-width:600px){header{padding:18px 5%}nav a{margin-left:9px;font-size:13px}.hero{padding:60px 18px}.search button{padding:13px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">⚡ KazançLab</div>
+  <nav>
+    <a href="#araclar">Araçlar</a>
+    <a href="#hakkimizda">Hakkımızda</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1>Daha akıllı çalış.<br>Daha fazlasını üret.</h1>
+  <p>İşini kolaylaştıran yapay zekâ araçlarını keşfet.</p>
+  <div class="search">
+    <input id="search" placeholder="Araç ara...">
+    <button onclick="render()">Ara</button>
+  </div>
+</div>
+
+<main>
+<section id="araclar">
+  <h2>🚀 Yapay zekâ araçlarını keşfet</h2>
+  <p>İhtiyacına uygun dijital araçları tek yerde bul.</p>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+  <p id="empty" hidden>Aradığın araç bulunamadı.</p>
+</section>
+
+<section class="banner" id="hakkimizda">
+  <h2>KazançLab nedir?</h2>
+  <p>Yapay zekâ, tasarım ve üretkenlik araçlarını keşfetmeni sağlayan bağımsız bir dijital rehberiz. Amacımız doğru araçları bulmanı kolaylaştırmak.</p>
+</section>
+<section>
+  <h2>💡 Dijital dünyada gelişmeye devam et</h2>
+  <p>Yeni araçlar ve faydalı rehberlerle platformumuzu büyütüyoruz.</p>
+</section>
+</main>
+
+<footer>
+  <h2>KazançLab ⚡</h2>
+  <p>Teknolojiyle daha akıllı bir gelecek.</p>
+  <p><a href="mailto:iletisim@kazanc.lab">İletişim</a></p>
+  <p class="small">Bazı bağlantılar ileride satış ortaklığı bağlantısı içerebilir.</p>
+  <p class="small">© 2026 KazançLab</p>
+</footer>
+
+<script>
+const tools=[
+{name:"ChatGPT",cat:"Yapay Zekâ",emoji:"🤖",desc:"Metin, fikir, araştırma ve içerik üretimi.",url:"https://chatgpt.com"},
+{name:"Canva",cat:"Tasarım",emoji:"🎨",desc:"Sosyal medya görselleri ve profesyonel tasarımlar.",url:"https://www.canva.com"},
+{name:"Notion",cat:"Üretkenlik",emoji:"📝",desc:"Notlar, projeler ve iş organizasyonu.",url:"https://www.notion.so"},
+{name:"Gamma",cat:"Yapay Zekâ",emoji:"✨",desc:"Sunum ve görsel doküman oluşturma.",url:"https://gamma.app"},
+{name:"CapCut",cat:"Video",emoji:"🎬",desc:"Video düzenleme ve içerik hazırlama.",url:"https://www.capcut.com"},
+{name:"Remove.bg",cat:"Tasarım",emoji:"🖼️",desc:"Fotoğraf arka planını kolayca kaldırma.",url:"https://www.remove.bg"}
+];
+let category="Tümü";
+const categories=["Tümü",...new Set(tools.map(t=>t.cat))];
+function renderFilters(){
+document.getElementById("filters").innerHTML=categories.map(c=>
+`<button class="${category===c?'active':''}" onclick="category='${c}';renderFilters();render()">${c}</button>`
+).join("");
+}
+function render(){
+const q=document.getElementById("search").value.toLocaleLowerCase("tr");
+const filtered=tools.filter(t=>
+(category==="Tümü"||t.cat===category)&&
+(t.name.toLocaleLowerCase("tr").includes(q)||t.desc.toLocaleLowerCase("tr").includes(q))
+);
+document.getElementById("grid").innerHTML=filtered.map(t=>`
+<div class="card">
+<div class="emoji">${t.emoji}</div>
+<span class="tag">${t.cat}</span>
+<h3>${t.name}</h3>
+<p>${t.desc}</p>
+<a href="${t.url}" target="_blank" rel="noopener noreferrer">Resmi siteye git ↗</a>
+</div>`).join("");
+document.getElementById("empty").hidden=filtered.length>0;
+}
+document.getElementById("search").addEventListener("input",render);
+renderFilters();render();
+</script>
+</body>
+</html>
